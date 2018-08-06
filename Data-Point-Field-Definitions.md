@@ -1,4 +1,4 @@
-When using the `get_data_points()` [function](https://github.com/gro-intelligence/api-client/blob/9c2c17642980b5415b8a8167a28276b77e34915c/api/client/__init__.py#L32), you get an array of points, each of which is a Python dictionary object that looks something like:
+When using the `get_data_points()` [function](https://github.com/gro-intelligence/api-client/blob/9c2c17642980b5415b8a8167a28276b77e34915c/api/client/__init__.py#L32), you are returned an array of points, each of which is a Python dictionary object that looks something like:
 
 ```python
 {
