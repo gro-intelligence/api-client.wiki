@@ -21,7 +21,7 @@ In addition, we perform additional cleaning and refining:
 
 * the **clumped** version  is obtained by removing clusters with a total number of less than eight pixels.
 
-# US Soy
+# US Corn
 
 Yearly corn masks (binary) of US corn belt, which includes ten states: Illinois, Indiana, Iowa, Kansas, Minnesota, Missouri, Nebraska, Ohio, South Dakota, and Wisconsin, from 1999 to 2015 were extracted from NASS CDL. Noticing that not all states were covered in the yearly masks prior to 2008 due to growing coverage of NASS CDL from 1999 to 2008.   A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks. 
 
@@ -31,3 +31,4 @@ Example masks:
 * computations_input/landcover/2017Q3updates_batch1/us_corn/new_low_conf_clumped_corn_us/MOS_Low_conf_corn_Mask.f3_clump.tif
 * computations_input/landcover/2017Q3updates_batch1/us_corn/new_high_conf_clumped_corn_us/MOS_High_conf_mask.f3_clump.tif
 
+# US Soy
