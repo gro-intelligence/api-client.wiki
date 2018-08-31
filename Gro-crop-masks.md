@@ -6,7 +6,7 @@ Gro's proprietary high resolution crop masks are currently used in the [Gro yiel
 
 ## Crop masks for past seasons
 
-In order to remove irrelevant pixels from maps that are not representative of the crop in study, we create/derive crop specific masks for each _past_ crop season. This is necessary for each year, due to crop rotations and other changes in the where crops are planed. Moreover, even with the per-season masks, there is an additional challenge  for in-season crop yield forecasting, because the current season crop masks is usually not available or not classifiable until the beginning of the following year. 
+In order to remove irrelevant data pixels (i.e. pixels that are not representative of the crop in study), we create/derive crop specific masks for each _past_ crop season. This is necessary for each year, due to crop rotations and other changes in the where crops are planed. Moreover, even with the per-season masks, there is an additional challenge  for in-season crop yield forecasting, because the current season crop masks is usually not available or not classifiable until the beginning of the following year. 
 
 ## In-season crop mask 
 
