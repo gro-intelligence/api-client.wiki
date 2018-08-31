@@ -36,5 +36,6 @@ Example masks:
 Yearly soy masks were extracted from the NASS CDL the same way as corn, except that the entire contiguous US was included. 
 *  A [low confidence mask](https://s3.amazonaws.com/groprod/gro_crop_masks/us_soy/LC08_17_tile_GMOD09Q1_A2003225_08d_latlon_x09y04_5v3_NDVI.tif
 ) was made from yearly masks for 2008 to 2017.
+
 We start in 2008, because including years prior to 2008 reduces the accuracy for yield modeling purposes. 
-A high confidence mask is not used, as it was found to not help the yield modeling accuracy.   Both of these observations seem to reflect that the areas where soybeans are planted has been changing relatively more than corn, which in turns makes s older data less informative in this case. 
+A high confidence mask is not used, as it was found to not help the yield modeling accuracy.   Both of these observations seem to reflect the fact that, in the US, the areas where soybeans are planted have been changing relatively more than the corn areas, which  makes older crop masks less informative in this case. 
