@@ -10,16 +10,16 @@ In order to remove irrelevant pixels from maps that are not representative of th
 
 ## In-season crop mask 
 
-In order to meet our needs for in-season crop masks, we produced alternative static masks. The basic principle behind the static masks is that we combine the individual crop season masks that are available with different confidence levels.  The high confidence mask is an example of an ‘AND’ mask and the low confidence mask is an example of an ‘OR’ mask. In other words, the low confidence mask answers the question ‘was the crop planted here in 2000 or in 2001 or in 2002...’ whereas the high confidence mask answers the question ‘was the crop planted here in 2000 and in 2001 and in 2002…’     This concept is applied to any series of masks over time. For example, in the US we make high and low confidence masks based off the USDA NASS Cropland Data Layers (CDL). 
+For the current season forecasting, since we're starting before the planting period ends, and certainly before the growing period, there is no universal approach that provides the best mask.  We estimate it using  the series of masks for prior seasons to create a few different masks for the current season. Together, these current season masks  can be thought of as providing upper and lower bounds on the underlying truth of where the crops will be planted, which together, provide the information needed for yield forecasting purposes.
 
-For any mask:
-* The **low confidence** version is created by an OR of the years, i.e. choosing pixels that have been the crop in question _for at least one year_ in the history of the cropland data layers
+For any mask, the following *current season* masks are created:
+* a **low confidence** version is created by an OR of the years, i.e. choosing pixels that have been the crop in question _for at least one year_ in the history of the cropland data layers. In other words, the low confidence mask answers the question ‘was the crop planted here in 2000 or in 2001 or in 2002...’.   This can be  thought of as an upper bound of the true area. Or equivalently, for each pixel,  a prediction with high recall and low precision.
 
-* The **high confidence mask** version is created by an AND of the years, i.e. selecting pixels that have always been the crop in question over the entire history of the CDL data, so long as that state has been in the data layers. 
+* a **high confidence mask** version is created by an AND of the years, i.e. selecting pixels that have always been the crop in question over the entire history of the prior season masks, so long as that region has been in the data layers. In other words, it answers the question ‘was the crop planted here in 2000 and in 2001 and in 2002 …’  This it can be seen as a *lower* bound of the true area. Or equivalently, for each pixel, a prediction with low recall and high precision.
 
-In addition, we perform additional cleaning and refining: 
+Additional refinements: 
 
-* the **clumped** version  is obtained by removing clusters with a total number of less than eight pixels.
+* a **clumped** version  is obtained by removing clusters with a total number of less than eight pixels.
 
 # US Corn
 
