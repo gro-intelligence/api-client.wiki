@@ -67,13 +67,10 @@ In-season masks:
 
 # India Wheat
 
-Since India does not have the equivalent of NASS CDL available to the public, we use a technique similar to the one used for Argentina. They were also classified annually and span years 2007-2017. The methodology was refined slightly in three ways though.  
-
-Instead of using a single crop calendar for the entire country, crop calendars specific to individual states were used to create the planting and growth phase images. Subsequently, the corresponding years were mosaicked together before the creation of the confidence masks. 
-
-The simple ratio of SWIR/Red was not used for the identification of wheat. Instead, when comparing images to CDL masks in the US the combination which most closes identified with wheat was the high end of Hue*NDVI*NDWI during the growth phase.
-
-The final change that was made was the addition of eliminating pixels that were on a slope that was greater than 10°.
+Since India does not have the equivalent of NASS CDL available to the public, we use a technique similar to the one used for Argentina. They were also classified annually and span years 2007-2017. The methodology was refined slightly in three ways though:
+* Instead of using a single crop calendar for the entire country, crop calendars specific to individual states were used to create the planting and growth phase images. Subsequently, the corresponding years were mosaicked together before the creation of the confidence masks. 
+* The simple ratio of SWIR/Red was not used for the identification of wheat. Instead, when comparing images to CDL masks in the US the combination which most closes identified with wheat was the high end of Hue*NDVI*NDWI during the growth phase.
+* The final change that was made was the addition of eliminating pixels that were on a slope that was greater than 10°.
 
 A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
 
