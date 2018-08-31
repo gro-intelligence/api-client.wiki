@@ -23,7 +23,7 @@ Additional refinements:
 
 # US Corn
 
-Yearly corn masks (binary) of US corn belt, which includes ten states: Illinois, Indiana, Iowa, Kansas, Minnesota, Missouri, Nebraska, Ohio, South Dakota, and Wisconsin, from 1999 to 2015 were extracted from NASS CDL. Noticing that not all states were covered in the yearly masks prior to 2008 due to growing coverage of NASS CDL from 1999 to 2008.   A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
+Yearly corn masks (binary) of US corn belt, which includes ten states: Illinois, Indiana, Iowa, Kansas, Minnesota, Missouri, Nebraska, Ohio, South Dakota, and Wisconsin, from 1999 to 2015 were extracted from USDA NASS Cropland Data Layers (CDL). Note that not all states were covered in the yearly masks prior to 2008 due to growing coverage of NASS CDL from 1999 to 2008.   A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
 
 Example masks:
 * [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/LCCorn99_15_Tile_f3.tif.tif)
@@ -32,3 +32,9 @@ Example masks:
 * [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/MOS_High_conf_mask.f3_clump.tif)
 
 # US Soy
+
+Yearly soy masks were extracted from the NASS CDL the same way as corn, except that the entire contiguous US was included. 
+*  A [low confidence mask](https://s3.amazonaws.com/groprod/gro_crop_masks/us_soy/LC08_17_tile_GMOD09Q1_A2003225_08d_latlon_x09y04_5v3_NDVI.tif
+) was made from yearly masks for 2008 to 2017.
+We start in 2008, because including years prior to 2008 reduces the accuracy for yield modeling purposes. 
+A high confidence mask is not used, as it was found to not help the yield modeling accuracy.   Both of these observations seem to reflect that the areas where soybeans are planted has been changing relatively more than corn, which in turns makes s older data less informative in this case. 
