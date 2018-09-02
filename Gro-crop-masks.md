@@ -29,10 +29,10 @@ In-season masks:
 
 A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
 
-* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/LCCorn99_15_Tile_f3.tif.tif)
-* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/MOS_High_conf_mask.tif_f3.TIF)
-* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/MOS_Low_conf_corn_Mask.f3_clump.tif)
-* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/MOS_High_conf_mask.f3_clump.tif)
+* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/USCorn_LC_99_15.tif)
+* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/USCorn_HC_99_15.tif)
+* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/USCorn_LCClump_99_15.tif)
+* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/us_corn/USCorn_HCClump_99_15.tif)
 
 # US Soy
 
@@ -41,8 +41,7 @@ In this case we end up using only one mask:
 
 In-season masks:
 
-*   [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_soy/LC08_17_tile_GMOD09Q1_A2003225_08d_latlon_x09y04_5v3_NDVI.tif
-) was made from yearly masks for 2008 to 2017.
+*   [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/us_soy/USSoy_LC_08_17.tif) was made from yearly masks for 2008 to 2017.
 
 We start in 2008, because including years prior to 2008 reduces the accuracy for yield modeling purposes. 
 A high confidence mask is not used, as it was found to not help the yield modeling accuracy.   Both of these observations seem to reflect the fact that, in the US, the areas where soybeans are planted have been changing relatively more than the corn areas, which  makes older crop masks less informative in this case.
@@ -60,10 +59,10 @@ Once those unidentifiable crops have been found, a simple ratio was used to iden
 A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
 
 In-season masks:
-* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgLC07_16ndvitile_4.tif)
-* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgHC07_16ndvitile_4.tif)
-* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgLC07_16Clumpedndvitile_4.tif)
-* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgHC07_16Clumpedndvitile_4.tif)
+* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgLC07_16.tif)
+* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgHC07_16.tif)
+* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgLC07_16Clumped.tif)
+* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgHC07_16Clumped.tif)
 
 # India Wheat
 
@@ -75,9 +74,9 @@ Since India does not have the equivalent of NASS CDL available to the public, we
 A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
 
 In-season masks:
-* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_tile282.tif)
-* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_tile283.tif)
-* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_Clump_tile282.tif)
-* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_Clump_tile282.tif)
+* [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_1b.tif)
+* [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_1b.tif)
+* [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_ClumpDual.tif)
+* [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_ClumpDual.tif)
 
 
