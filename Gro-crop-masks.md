@@ -6,11 +6,11 @@ Gro's proprietary high resolution crop masks are currently used in the [Gro yiel
 
 ## Crop masks for past seasons
 
-In order to remove irrelevant data pixels (i.e. pixels that are not representative of the crop in study), we create/derive crop specific masks for each _past_ crop season. This is necessary for each year, due to crop rotations and other changes in the where crops are planed. Moreover, even with the per-season masks, there is an additional challenge  for in-season crop yield forecasting, because the current season crop masks is usually not available or not classifiable until the beginning of the following year. 
+In order to remove irrelevant data pixels (i.e. pixels that are not representative of the crop in study), we create/derive crop specific masks for each _past_ crop season. This is necessary for each year, due to crop rotations and other changes in the where crops are planed. Moreover, even with per-season masks, there is an additional challenge for in-season crop yield forecasting, because the current season crop mask is usually not available until the beginning of the following year. 
 
 ## In-season crop mask 
 
-For current season forecasting, since we're starting well before the growing period, there is no universal approach that provides the best mask.  We estimate it using  the series of masks for prior seasons to create a few different masks for the current season. Together, these current season masks  can be thought of as providing upper and lower bounds on the underlying truth of where the crops will be planted, which together, provide the information needed for yield forecasting purposes.
+For current season forecasting, since we're starting well before the growing period, there is no universal approach that provides the best mask.  Instead, we use the series of masks for prior seasons to create a few different masks for the current season. Together, these current season masks  can be thought of as providing supersets and subsets of the  true planted area. The combination of the various masks provides the information needed for yield forecasting purposes.
 
 For any mask, the following *current season* masks are created:
 * a **low confidence** version is created by an OR of the years, i.e. choosing pixels that have been the crop in question _for at least one year_ in the history of the cropland data layers. In other words, the low confidence mask answers the question ‘was the crop planted here in 2000 or in 2001 or in 2002...’.   This can be  thought of as an upper bound of the true area. Or equivalently, for each pixel,  a prediction with _high recall and low precision_.
