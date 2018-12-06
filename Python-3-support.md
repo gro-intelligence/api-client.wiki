@@ -1,0 +1,1 @@
+The Gro API client is compatible with Python 2.7   Python 3 switch is coming in early 2019. In the meantime, if clients  need to run with a python 3 interpreter, there are very few incompatibilities that are easy to work around. Contact api-support@gro-intelligence.com if you need help debugging forward compatibility.
