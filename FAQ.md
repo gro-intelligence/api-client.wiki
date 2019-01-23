@@ -33,7 +33,7 @@ for sub_region_id in client.lookup('regions', UNITED_STATES_ID)['contains']:
 print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ...]
 ```
 
-Note that the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
+Note in the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
 
 If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `lib.lookup_belongs(type, child_id)` to do just that. For example:
 
