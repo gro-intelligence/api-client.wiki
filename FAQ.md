@@ -1,5 +1,19 @@
 ## Exploring What's Available
 
+### Q: How do I figure out what an id refers to?
+
+Most of our API inputs and outputs are in terms of unique entity ids, paired with a "type" (metrics/items/regions/frequencies/sources/units). You can use the `lib.lookup(type, id)` function to find more information about the given entity, including its name, a definition if relevant, a region level if it's a region, a conversion factor if it's a unit, what other entities this entity contains if it is a group, etc.
+
+### Q: How do I know which id to use?
+
+You can use the `lib.search(type, search_terms)` function to enter in the name of what you're interested in and find ids relevant ids. You can also use `lib.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
+
+Alternatively, the recommended method is to use the web application at app.gro-intelligence.com to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result to export the id to your code. This provides the same info you could get programmatically using `lib.search()` and `lib.get_data_series()`, but it can be easier to explore graphically what combinations are available.
+
+### Q: Why is it that when I use lib.search() to find metrics/items/regions I'm interested in, sometimes lib.get_data_series() doesn't have any data for those metrics/items/regions?
+
+`lib.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `lib.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application to explore what data is available, intersected already.
+
 ### Q: Is it possible to get how region_ids are related to each other? Like Missouri is a subsidiary of the US, Buenos Aires belongs to Argentina, etc.?
 
 Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others as appropriate. In each case, you can see the `'contains'` property in the output of `lib.lookup(type, id)`. For example
@@ -21,16 +35,12 @@ print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ..
 
 Note that the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
 
-There is also a helper function, `lib.lookup_belongs(type, id)`, to get a list of all entities which contain the given entity. For example:
+If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `lib.lookup_belongs(type, child_id)` to do just that. For example:
 
 ```python
 lib.lookup_belongs('regions', UNITED_STATES_ID)
 # [{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]
 ```
-
-### Q: Why is it that when I use lib.search() to find metrics/items/regions I'm interested in, sometimes lib.get_data_series() doesn't have any data for those metrics/items/regions?
-
-`lib.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `lib.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application to explore what data is available, intersected already.
 
 ## Data Retrieval
 
