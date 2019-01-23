@@ -52,6 +52,10 @@ You can add `'show_revisions': True` to your `lib.get_data_points()` input objec
 
 start_date and end_date behave as ranges. Specifying end_date is interpreted as "all points with an end date prior to this date" and start_date is "all points with a start_date later than this date." Both can be specified to narrow down the range.
 
+### Q: How do I know what unit the data is in?
+
+Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data Point Field Definitions](https://github.com/gro-intelligence/api-client/wiki/Data-Point-Field-Definitions) page for more information.
+
 ## Account
 
 ### Q: I tried using my Gro username and login but am getting a 401 Unauthorized error
