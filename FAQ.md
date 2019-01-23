@@ -6,7 +6,7 @@ Most of our API inputs and outputs are in terms of unique entity ids, paired wit
 
 ### Q: How do I know which id to use?
 
-You can use the `lib.search(type, search_terms)` function to enter in the name of what you're interested in and find ids relevant ids. You can also use `lib.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
+You can use the `lib.search(type, search_terms)` function to enter in the name of what you're interested in and find relevant ids. You can also use `lib.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
 
 Alternatively, the recommended method is to use the web application at app.gro-intelligence.com to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `lib.search()` and `lib.get_data_series()`, but it can be easier to explore graphically what combinations are available.
 
