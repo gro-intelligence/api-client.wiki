@@ -50,7 +50,7 @@ lib.lookup_belongs('regions', UNITED_STATES_ID)
 
 ### Q: What does 'sourceLag' mean when I use lib.lookup() to inspect a source's details?
 
-Source lag is defined as the worst normal case scenario in regards to how long a source might report data after a point's end date. In other words, a source lag of 1 month would mean that an annual source might report the 01/01/2017-12/31/2017 data point on 02/01/2018 at the latest. Occasional extraordinary delays do occur from time to time, such as in a government shutdown or satellite malfunction, but in general the data is expected to be updated by the endDate of the point + the sourceLag.
+Source lag is defined as the worst normal case scenario in regards to how long a source might report data after a point's end date. In other words, a source lag of 1 month would mean that an annual source might report the 01/01/2017-12/31/2017 data point on 02/01/2018 at the latest. Occasional extraordinary delays do occur from time to time, such as in a government shutdown or satellite data center malfunctions, but in general the data is expected to be updated by the endDate of the point + the sourceLag.
 
 ## Data Retrieval
 
