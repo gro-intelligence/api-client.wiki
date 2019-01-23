@@ -2,7 +2,13 @@
 
 ### Q: How do I figure out what an id refers to?
 
-Most of our API inputs and outputs are in terms of unique entity ids, paired with a "type" (metrics/items/regions/frequencies/sources/units). You can use the `lib.lookup(type, id)` function to find more information about the given entity, including its name, a definition if relevant, a region level if it's a region, a conversion factor if it's a unit, what other entities this entity contains if it is a group, etc.
+Most of our API inputs and outputs are in terms of unique entity ids, paired with a "type" (metrics/items/regions/frequencies/sources/units). 
+
+To look up information about an entity programmatically, you can use the `lib.lookup(type, id)` function to find more information about the given entity, including its name, a definition if relevant, a region level if it's a region, a conversion factor if it's a unit, what other entities this entity contains if it is a group, etc.
+
+You can also get it by going to the URL of the dictionary entry for individual entities in the Gro ontology, e.g. 
+https://app.gro-intelligence.com/#/dictionary/items/270 or 
+https://app.gro-intelligence.com/#/dictionary/regions/13094
 
 ### Q: How do I know which id to use?
 
