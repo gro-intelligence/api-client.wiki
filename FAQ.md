@@ -8,15 +8,15 @@ Most of our API inputs and outputs are in terms of unique entity ids, paired wit
 
 You can use the `lib.search(type, search_terms)` function to enter in the name of what you're interested in and find ids relevant ids. You can also use `lib.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
 
-Alternatively, the recommended method is to use the web application at app.gro-intelligence.com to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result to export the id to your code. This provides the same info you could get programmatically using `lib.search()` and `lib.get_data_series()`, but it can be easier to explore graphically what combinations are available.
+Alternatively, the recommended method is to use the web application at app.gro-intelligence.com to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `lib.search()` and `lib.get_data_series()`, but it can be easier to explore graphically what combinations are available.
 
 ### Q: Why is it that when I use lib.search() to find metrics/items/regions I'm interested in, sometimes lib.get_data_series() doesn't have any data for those metrics/items/regions?
 
 `lib.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `lib.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application to explore what data is available, intersected already.
 
-### Q: Is it possible to get how region_ids are related to each other? Like Missouri is a subsidiary of the US, Buenos Aires belongs to Argentina, etc.?
+### Q: Is it possible to find out how region_ids are related to each other? Like Missouri is a subsidiary of the US, Buenos Aires belongs to Argentina, etc.?
 
-Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others as appropriate. In each case, you can see the `'contains'` property in the output of `lib.lookup(type, id)`. For example
+Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others. In each case, you can see the `'contains'` property in the output of `lib.lookup(type, id)`. For example:
 
 ```python
 lib.lookup('regions', UNITED_STATES_ID)['contains'] # [ARKANSAS_ID, NEW_YORK_ID, VIRGINIA_ID, CALIFORNIA_ID, ...]
@@ -29,7 +29,7 @@ provinces_in_US = []
 for sub_region_id in client.lookup('regions', UNITED_STATES_ID)['contains']:
   sub_region = client.lookup('regions', sub_region_id)
   if(sub_region['level'] === 4): # level 4 is "province" (in the US, states)
-    sub_region_id.append(client.lookup('regions', sub_region_id)['name'])
+    provinces_in_US.append(sub_region['name'])
 print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ...]
 ```
 
