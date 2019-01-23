@@ -60,7 +60,7 @@ Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data 
 
 ### Q: I tried using my Gro username and login but am getting a 401 Unauthorized error
 
-A Gro account gives you access to the web application at [app.gro-intelligence.com](app.gro-intelligence.com). API access is sold as an add-on product you need to be activated for. To learn more about getting an API account, contact our sales team using the link at [gro-intelligence.com/products/gro-api](gro-intelligence.com/products/gro-api)
+A Gro account gives you access to the web application at [app.gro-intelligence.com](app.gro-intelligence.com). API access is sold as an add-on product you need to be activated for. To learn more about getting an API account, contact our sales team using the link at [gro-intelligence.com/products/gro-api](https://www.gro-intelligence.com/products/gro-api)
 
 ## Gro Models
 
