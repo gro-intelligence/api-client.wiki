@@ -4,7 +4,7 @@
 
 Most of our API inputs and outputs are in terms of unique entity ids, paired with a "type" (metrics/items/regions/frequencies/sources/units). 
 
-To look up information about an entity programmatically, you can use the `lib.lookup(type, id)` function to find more information about the given entity, including its name, a definition if relevant, a region level if it's a region, a conversion factor if it's a unit, what other entities this entity contains if it is a group, etc.
+To look up information about an entity programmatically, you can use the `client.lookup(type, id)` function to find more information about the given entity, including its name, a definition if relevant, a region level if it's a region, a conversion factor if it's a unit, what other entities this entity contains if it is a group, etc.
 
 You can also get it by going to the URL of the dictionary entry for individual entities in the Gro ontology, e.g. 
 https://app.gro-intelligence.com/#/dictionary/items/270 or 
@@ -12,23 +12,23 @@ https://app.gro-intelligence.com/#/dictionary/regions/13094
 
 ### Q: How do I know which id to use?
 
-You can use the `lib.search(type, search_terms)` function to enter in the name of what you're interested in and find relevant ids. You can also use `lib.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
+You can use the `client.search(type, search_terms)` function to enter in the name of what you're interested in and find relevant ids. You can also use `client.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
 
-Alternatively, the recommended method is to use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `lib.search()` and `lib.get_data_series()`, but it can be easier to explore graphically what combinations are available.
+Alternatively, the recommended method is to use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `client.search()` and `client.get_data_series()`, but it can be easier to explore graphically what combinations are available.
 
-### Q: Why is it that when I use lib.search() to find metrics/items/regions I'm interested in, sometimes lib.get_data_series() doesn't have any data for those metrics/items/regions?
+### Q: Why is it that when I use client.search() to find metrics/items/regions I'm interested in, sometimes client.get_data_series() doesn't have any data for those metrics/items/regions?
 
-`lib.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `lib.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available, intersected already.
+`client.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `client.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available, intersected already.
 
 ### Q: Is it possible to find out how region_ids are related to each other? Like Missouri is a subsidiary of the US, Buenos Aires belongs to Argentina, etc.?
 
-Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others. In each case, you can see the `'contains'` property in the output of `lib.lookup(type, id)`. For example:
+Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others. In each case, you can see the `'contains'` property in the output of `client.lookup(type, id)`. For example:
 
 ```python
-lib.lookup('regions', UNITED_STATES_ID)['contains'] # [ARKANSAS_ID, NEW_YORK_ID, VIRGINIA_ID, CALIFORNIA_ID, ...]
+client.lookup('regions', UNITED_STATES_ID)['contains'] # [ARKANSAS_ID, NEW_YORK_ID, VIRGINIA_ID, CALIFORNIA_ID, ...]
 ```
 
-Once you have those IDs, you can use the `lib.lookup()` function to find more info, like their names:
+Once you have those IDs, you can use the `client.lookup()` function to find more info, like their names:
 
 ```python
 provinces_in_US = []
@@ -41,14 +41,14 @@ print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ..
 
 Note in the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
 
-If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `lib.lookup_belongs(type, child_id)` to do just that. For example:
+If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `client.lookup_belongs(type, child_id)` to do just that. For example:
 
 ```python
-lib.lookup_belongs('regions', UNITED_STATES_ID)
+client.lookup_belongs('regions', UNITED_STATES_ID)
 # [{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]
 ```
 
-### Q: What does 'sourceLag' mean when I use lib.lookup() to inspect a source's details?
+### Q: What does 'sourceLag' mean when I use client.lookup() to inspect a source's details?
 
 Source lag is defined as the worst normal case scenario in regards to how long a source might report data after a point's end date. In other words, a source lag of 1 month would mean that an annual source might report the 01/01/2017-12/31/2017 data point on 02/01/2018 at the latest. Occasional extraordinary delays do occur from time to time, such as in a government shutdown or satellite data center malfunctions, but in general the data is expected to be updated by the endDate of the point + the sourceLag.
 
@@ -56,7 +56,7 @@ Source lag is defined as the worst normal case scenario in regards to how long a
 
 ### Q: How do I see previous values for a time-series point to see how the value changed over time?
 
-You can add `'show_revisions': True` to your `lib.get_data_points()` input object. Now, if the source provides revisions, you may see multiple different points for the same start_date and end_date which have different reporting_dates. Without the `show_revisions: True` flag, only the point with the latest `reporting_date` is returned.
+You can add `'show_revisions': True` to your `client.get_data_points()` input object. Now, if the source provides revisions, you may see multiple different points for the same start_date and end_date which have different reporting_dates. Without the `show_revisions: True` flag, only the point with the latest `reporting_date` is returned.
 
 ### Q: I specified an end_date when calling get_data_points(), but I am getting points with other end_dates:
 
