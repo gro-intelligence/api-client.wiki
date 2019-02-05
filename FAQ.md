@@ -34,7 +34,7 @@ Once you have those IDs, you can use the `client.lookup()` function to find more
 provinces_in_US = []
 for sub_region_id in client.lookup('regions', UNITED_STATES_ID)['contains']:
   sub_region = client.lookup('regions', sub_region_id)
-  if(sub_region['level'] === 4): # level 4 is "province" (in the US, states)
+  if(sub_region['level'] == 4): # level 4 is "province" (in the US, states)
     provinces_in_US.append(sub_region['name'])
 print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ...]
 ```
