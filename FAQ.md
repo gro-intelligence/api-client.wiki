@@ -49,10 +49,9 @@ will return `[{id: 15, name: 'North America', contains: [1215, 1037, ...], level
 For the special case of traversing regions, there's a shortcut  function that does it more directly and gives the option of filtering by region level
 ```python
 provinces_of_brazil = client.get_descendant_regions(1029, 4)
+districts_of_brazil = client.get_descendant_regions(1029, 5)
 ```
-This will go down the region tree, and find all descendants of region 1029 (Brazil) that are of level 4 (provinces) i.e. all the provinces of Brazil.
-
-
+This will recursively lookup  all descendants of region 1029 (Brazil) that are of level 4 (provinces) i.e. all the provinces of Brazil, and level 5, i.e. all the districts in all the provinces of Brazil.
 
 
 ### Q: What does 'sourceLag' mean when I use client.lookup() to inspect a source's details?
