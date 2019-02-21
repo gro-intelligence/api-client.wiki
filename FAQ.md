@@ -20,24 +20,28 @@ Alternatively, the recommended method is to use the web application at [app.gro-
 
 `client.search()` provides a way to search across everything we have identified and defined in our ontology. Sometimes, data doesn't exist for a particular result for a number of reasons, most commonly because we may have defined new entries in preparation for an incoming source which is undergoing testing. `client.get_data_series()` will tell you what data is actually available. You can intersect the results from those two functions to find things programmatically, or you can use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available, intersected already.
 
-### Q: Is it possible to find out how region_ids are related to each other? Like Missouri is a subsidiary of the US, Buenos Aires belongs to Argentina, etc.?
+### Q: Is it possible to find out how entities are related to each other? Like Missouri is a province of the US, Buenos Aires belongs to Argentina, Corn is a Cereal, etc.?
 
 Yes. Our ontology is defined in terms of a graph, with metrics/items/regions containing others. In each case, you can see the `'contains'` property in the output of `client.lookup(type, id)`. For example:
 
 ```python
-client.lookup('regions', UNITED_STATES_ID)['contains'] # [ARKANSAS_ID, NEW_YORK_ID, VIRGINIA_ID, CALIFORNIA_ID, ...]
+client.lookup('items', 10009)['contains'] 
 ```
+will return a list of items ids for items that are cereals: `[...,  274, 422, ...]`. Once you have those IDs, you can use the `client.lookup()` function on each one to find more info, like their names, e.g.:
+`client.lookup('items', 274)['name']` will return `Corn`.
 
-Once you have those IDs, you can use the `client.lookup()` function to find more info, like their names:
-
+Another example, for regions:
 ```python
-provinces_in_US = []
-for sub_region_id in client.lookup('regions', UNITED_STATES_ID)['contains']:
-  sub_region = client.lookup('regions', sub_region_id)
-  if(sub_region['level'] == 4): # level 4 is "province" (in the US, states)
-    provinces_in_US.append(sub_region['name'])
-print(provinces_in_US) # ['Wisconsin', 'Georgia', 'Arizona', 'West Virginia', ...]
+states_of_the_US = client.lookup('regions', 1215)['contains'] 
 ```
+will return a list of region ids for regions that are in the US: `[13100, 13061, 13053, 13099, ....]`
+And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{u'name': u'Wisconsin', u'level': 4, u'contains': [139839, 139857, 139863, ...]`
+
+For the special case of traversing regions, there's a function that does it more directly and gives the option of filtering by region level
+```python
+provinces_of_brazil = client.get_descendant_regions(1029, 4)
+```
+This will go down the region tree, and find all descendants of region 1029 (Brazil) that are of level 4 (provinces) i.e. all the provinces of Brazil.
 
 Note in the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
 
@@ -45,8 +49,8 @@ If you want to go the other way and find "what entities contain the given entity
 
 ```python
 client.lookup_belongs('regions', UNITED_STATES_ID)
-# [{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]
 ```
+will return `[{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]`
 
 ### Q: What does 'sourceLag' mean when I use client.lookup() to inspect a source's details?
 
