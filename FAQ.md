@@ -48,7 +48,7 @@ Note in the above example you can't assume that all the direct children of a reg
 If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `client.lookup_belongs(type, child_id)` to do just that. For example:
 
 ```python
-client.lookup_belongs('regions', UNITED_STATES_ID)
+client.lookup_belongs('regions', 1215)
 ```
 will return `[{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]`
 
