@@ -35,14 +35,14 @@ Another example, for regions:
 states_of_the_US = client.lookup('regions', 1215)['contains'] 
 ```
 will return a list of region ids for regions that are in the US: `[13100, 13061, 13053, 13099, ....]`
-And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{u'name': u'Wisconsin', u'level': 4, u'contains': [139839, 139857, 139863, ...]`
+And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{'name': 'Wisconsin', 'level': 4, 'contains': [139839, 139857, 139863, ...]`
 
 If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `client.lookup_belongs(type, child_id)` to do just that. For example:
 
 ```python
 client.lookup_belongs('regions', 1215)
 ```
-will return `[{id: 1215, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]`
+will return `[{id: 15, name: 'North America', contains: [1215, 1037, ...], level: 2}, ...]`
 
 ### Q: Is there a shortcut to get all the countries in a continent, or the districts in a country?
 
