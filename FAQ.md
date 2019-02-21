@@ -37,20 +37,23 @@ states_of_the_US = client.lookup('regions', 1215)['contains']
 will return a list of region ids for regions that are in the US: `[13100, 13061, 13053, 13099, ....]`
 And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{u'name': u'Wisconsin', u'level': 4, u'contains': [139839, 139857, 139863, ...]`
 
-For the special case of traversing regions, there's a function that does it more directly and gives the option of filtering by region level
-```python
-provinces_of_brazil = client.get_descendant_regions(1029, 4)
-```
-This will go down the region tree, and find all descendants of region 1029 (Brazil) that are of level 4 (provinces) i.e. all the provinces of Brazil.
-
-Note in the above example you can't assume that all the direct children of a region are of the same geographic level (e.g. a city may belong to a district, or it may belong to a province directly), but you can check the 'level' property to make sure you're looking at sub-regions of the level you intend.
-
 If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `client.lookup_belongs(type, child_id)` to do just that. For example:
 
 ```python
 client.lookup_belongs('regions', 1215)
 ```
-will return `[{id: NORTH_AMERICA_ID, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]`
+will return `[{id: 1215, name: 'North America', contains: [UNITED_STATES_ID, CANADA_ID, MEXICO_ID, ...], level: 2}, ...]`
+
+### Q: Is there a shortcut to get all the countries in a continent, or the districts in a country?
+
+For the special case of traversing regions, there's a shortcut  function that does it more directly and gives the option of filtering by region level
+```python
+provinces_of_brazil = client.get_descendant_regions(1029, 4)
+```
+This will go down the region tree, and find all descendants of region 1029 (Brazil) that are of level 4 (provinces) i.e. all the provinces of Brazil.
+
+
+
 
 ### Q: What does 'sourceLag' mean when I use client.lookup() to inspect a source's details?
 
