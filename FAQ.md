@@ -30,12 +30,7 @@ client.lookup('items', 10009)['contains']
 will return a list of items ids for items that are cereals: `[...,  274, 422, ...]`. Once you have those IDs, you can use the `client.lookup()` function on each one to find more info, like their names, e.g.:
 `client.lookup('items', 274)['name']` will return `Corn`.
 
-Another example, for regions:
-```python
-states_of_the_US = client.lookup('regions', 1215)['contains'] 
-```
-will return a list of region ids for regions that are in the US: `[13100, 13061, 13053, 13099, ....]`
-And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{'name': 'Wisconsin', 'level': 4, 'contains': [139839, 139857, 139863, ...]`
+Similarly, for regions, `client.lookup('regions', 1215)['contains']` will return a list of region ids for regions that are in the US: `[13100, 13061, 13053, 13099, ....]`. And each of those can be further looked up e.g. `client.lookup('regions', 13100)`  will return `{'name': 'Wisconsin', 'level': 4, 'contains': [139839, 139857, 139863, ...]`
 
 If you want to go the other way and find "what entities contain the given entity?" there is a helper function, `client.lookup_belongs(type, child_id)` to do just that. For example:
 
