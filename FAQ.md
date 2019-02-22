@@ -10,9 +10,13 @@ You can also get it by going to the URL of the dictionary entry for individual e
 https://app.gro-intelligence.com/#/dictionary/items/270 or 
 https://app.gro-intelligence.com/#/dictionary/regions/13094
 
-### Q: How do I know which id to use?
+### Q: How do I know which ids to use?
 
-You can use the `client.search(type, search_terms)` function to enter in the name of what you're interested in and find relevant ids. You can also use `client.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
+You can use the `client.search(type, search_terms)` function to enter in the name of what you're interested in and find relevant ids. Search words across items, metrics, regions and sources. 
+
+### Q: How do I get data series?
+
+Use `client.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
 
 Alternatively, the recommended method is to use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `client.search()` and `client.get_data_series()`, but it can be easier to explore graphically what combinations are available.
 
