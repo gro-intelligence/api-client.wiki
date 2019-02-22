@@ -9,12 +9,14 @@ The **entity types** around which the data is organized in Gro are:
 * sources -- the organization or sub-organization that generates the data
 * units -- the units in which the data is presented.
 
-## Individual Entities
+## Entities
 
 Each specific entity will have an id, a name, and various properties.   For example, "Soybeans" is a specific item with `id = 270` and `name = Soybeans`. Names and ids and names are unique within a particular entity type, i.e. there's only one item called Soybeans, and there's no other item with id = 270.
+
+[See FAQs for help on finding entities by name or by id.](https://github.com/gro-intelligence/api-client/wiki/FAQ#q-how-do-i-figure-out-what-an-id-refers-to)
 
 ## Entity Relationships
 
 Items, metrics and regions have a property called `contains`, which is an array of the other entities that it contains, or that belong to it. For example, the item "Cereals" _contains_ the entities "Wheat", "Corn", etc.
 
-[See FAQ for helper functions to navigate the relationship between entities](https://github.com/gro-intelligence/api-client/wiki/FAQ#q-is-it-possible-to-find-out-how-entities-are-related-to-each-other-like-missouri-is-a-province-of-the-us-buenos-aires-belongs-to-argentina-corn-is-a-cereal-etc)
+[See FAQs for navigation of relationships between entities.](https://github.com/gro-intelligence/api-client/wiki/FAQ#q-is-it-possible-to-find-out-how-entities-are-related-to-each-other-like-missouri-is-a-province-of-the-us-buenos-aires-belongs-to-argentina-corn-is-a-cereal-etc)
