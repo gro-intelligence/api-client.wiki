@@ -1,0 +1,18 @@
+## Entity Types
+ 
+The **entity types** around which the data is organized in Gro are:
+
+* items --  _what_ the data is about  (e.g. Rice, Sugar, Rainfall, etc.)
+* metrics  -- _how_ the data is measured  (e.g. Production, Precipitation, etc.)
+* regions -- _where_ the data is from/about (e.g. a country, a weather station, a city etc.)
+* frequencies -- e.g. daily, weekly etc. 
+* sources -- the organization or sub-organization that generates the data
+* units -- the units in which the data is presented.
+
+## Individual Entities
+
+Each specific entity will have an id, a name, and various properties.   For example, "Soybeans" is a specific item with `id = 270` and `name = Soybeans`. Names and ids and names are unique within a particular entity type, i.e. there's only one item called Soybeans, and there's no other item with id = 270.
+
+## Entity Relationships
+
+Items, metrics and regions have a property called `contains`, which is an array of the other entities that it contains, or that belong to it. For example, the item "Cereals" _contains_ the entities "Wheat", "Corn", etc.
