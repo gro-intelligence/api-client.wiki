@@ -7,4 +7,4 @@ Every unique data series from your chart will now be available in a client.get_d
 ![](https://user-images.githubusercontent.com/45766323/53843643-2f5d2a80-3f71-11e9-8022-e5ee6ff3958c.jpg)
 
 For charts that have multiple data series, you have the option to Select all unique data series, or to select the individual series that are of greatest interest to you.
-https://user-images.githubusercontent.com/45766323/53843660-3d12b000-3f71-11e9-8b44-192f1ccba7fd.jpg
+![](https://user-images.githubusercontent.com/45766323/53843660-3d12b000-3f71-11e9-8b44-192f1ccba7fd.jpg)
