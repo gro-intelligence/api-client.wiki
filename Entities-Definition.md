@@ -17,7 +17,7 @@ Each specific entity will have an `id`, a `name`, and various other properties. 
 
 ## Entity Relationships i.e. `contains`
 
-Items, metrics and regions have a property called `contains`, which is an array of the other entities that it contains, or that belong to it. For example, the item "Cereals" _contains_ the entities "Wheat", "Corn", etc.
+Items, metrics and regions have a property called `contains`, which is an array of the other entities that it contains, or that belong to it. For example, the item "Cereals" _contains_ the items "Wheat", "Corn", etc.
 
 [See FAQs for navigation of relationships between entities.](https://github.com/gro-intelligence/api-client/wiki/FAQ#q-is-it-possible-to-find-out-how-entities-are-related-to-each-other-like-missouri-is-a-province-of-the-us-buenos-aires-belongs-to-argentina-corn-is-a-cereal-etc)
 
