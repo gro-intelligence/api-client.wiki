@@ -18,7 +18,7 @@ You can use the `client.search(type, search_terms)` function to enter in the nam
 
 Use `client.get_data_series(selections)` and provide at least one id you've already identified you're interested in to narrow down what combinations of possible data series are available for the given selection(s).
 
-Alternatively, the recommended method is to use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available and use the API Code Snippets found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `client.search()` and `client.get_data_series()`, but it can be easier to explore graphically what combinations are available.
+Alternatively, the recommended method is to use the web application at [app.gro-intelligence.com](app.gro-intelligence.com) to explore what data is available and use the [API Code Snippets](https://github.com/gro-intelligence/api-client/wiki/Code-Snippets) found in the "More Information" panel of any result or completed chart to export the id(s) into your code. This provides the same info you could get programmatically using `client.search()` and `client.get_data_series()`, but it can be easier to explore graphically what combinations are available.
 
 ### Q: Why is it that when I use client.search() to find metrics/items/regions I'm interested in, sometimes client.get_data_series() doesn't have any data for those metrics/items/regions?
 
