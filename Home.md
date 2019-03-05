@@ -6,5 +6,5 @@ Key concepts that will need throughout this wiki:
 * [Data Series](https://github.com/gro-intelligence/api-client/wiki/Data-Series-Definition)
 * [Data Points](https://github.com/gro-intelligence/api-client/wiki/Data-Point-Definition)
 
-Once you are familiar with the above, please use the navigation links in the right side bar to explore specific topics and get answers to frequently asked questions.
+Once you are familiar with the above, please use the navigation links in the right sidebar to explore specific topics and get answers to frequently asked questions.
 
