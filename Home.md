@@ -1,4 +1,4 @@
-This wiki provides technical reference information for developers using the Gro API client.    If you are looking for quick start, rather than reference information, please start with this [README](https://github.com/gro-intelligence/api-client/blob/development/README.md).  Once you have played around with a couple of basic examples, you can use this wiki as reference as you develop your own API client application.
+This wiki provides technical reference information for developers using the Gro API client.    If you are looking for quick start, rather than reference information, please start with the [top-level README](https://github.com/gro-intelligence/api-client/blob/development/README.md) in the repo.  Once you have played around with a couple of basic examples, you can use this wiki as reference as you develop your own API client application.
 
 Key concepts that will need throughout this wiki:
 
