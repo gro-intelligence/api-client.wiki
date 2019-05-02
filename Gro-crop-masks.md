@@ -56,7 +56,7 @@ After this was completed, the false color images were transformed from a normal 
 
 Once those unidentifiable crops have been found, a simple ratio was used to identify soy from other crops. For the case of soy, we use a simple ratio of: SWIR/Red, where SWIR represents the shortwave infrared band (~1.62µm) and Red represents the Red band in the visible spectrum (~0.66µm), was created during the growth period. High values of this simple ratio were shown to be very distinctive at identifying soy when validated against the NASS Cropland Data Layers in the US.
 
-A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
+A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static soy masks.
 
 In-season masks:
 * [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/argentina_soy/ArgLC07_16.tif)
@@ -71,7 +71,7 @@ Since India does not have the equivalent of NASS CDL available to the public, we
 * The simple ratio of SWIR/Red was not used for the identification of wheat. Instead, when comparing images to CDL masks in the US the combination which most closes identified with wheat was the high end of Hue*NDVI*NDWI during the growth phase.
 * The final change that was made was the addition of eliminating pixels that were on a slope that was greater than 10°.
 
-A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static corn masks.
+A low confidence mask and a high confidence mask were made from those yearly crop masks. Each of them were further clumped to remove erroneous pixels, which gave us two more static wheat masks.
 
 In-season masks:
 * [low confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_1b.tif)
