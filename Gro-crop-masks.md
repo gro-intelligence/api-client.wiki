@@ -4,9 +4,11 @@ Gro's proprietary high resolution crop masks are currently used in the [Gro yiel
 
 # Methodology
 
+
+
 ## Crop masks for past seasons
 
-In order to remove irrelevant data pixels (i.e. pixels that are not representative of the crop in study), we create/derive crop specific masks for each _past_ crop season. This is necessary for each year, due to crop rotations and other changes in the area where crops are planted. Moreover, even with per-season masks, there is an additional challenge for in-season crop yield forecasting, because the current season crop mask is usually not available until the beginning of the following year. 
+In order to remove irrelevant data pixels (i.e. pixels that are not representative of the crop in study), we create/derive crop specific masks for each _past_ crop season, as [described here](https://www.gro-intelligence.com/blog/want-to-build-a-yield-model-heres-your-first-step) (see also [_Creating a basic customizable framework for crop detection using Landsat imagery_](https://www.tandfonline.com/doi/abs/10.1080/2150704X.2016.1252471)).  This is necessary for each year, due to crop rotations and other changes in the area where crops are planted. Moreover, even with per-season masks, there is an additional challenge for in-season crop yield forecasting, because the current season crop mask is usually not available until the beginning of the following year. 
 
 ## In-season crop mask 
 
@@ -78,5 +80,4 @@ In-season masks:
 * [high confidence](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_1b.tif)
 * [low confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_LC_ClumpDual.tif)
 * [high confidence clumped](https://s3.amazonaws.com/groprod/gro_crop_masks/india_wheat/IndiaWheat_07_17_HC_ClumpDual.tif)
-
 
