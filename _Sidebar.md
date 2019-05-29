@@ -1,6 +1,6 @@
 # Setup
  * [Installation](https://github.com/gro-intelligence/api-client#prerequisites)
- * [Getting an authentication token](https://github.com/gro-intelligence/api-client#getting-a-token)
+ * [Getting an authentication token](Authentication-Tokens)
  * [Working with environment variables](https://github.com/gro-intelligence/api-client#saving-your-token-as-an-environment-variable)
 # Getting Started
  * [Sample Scripts](https://github.com/gro-intelligence/api-client#examples)
