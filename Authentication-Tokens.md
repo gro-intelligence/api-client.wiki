@@ -3,7 +3,7 @@ To work with the Gro API, you need an authentication token. This token needs to 
 # Contents
 
 1. [Retrieving a Token](#1-retrieving-a-token)
-    1. [Using the Gro Web Application](#11-using-the-gro-web-application)
+    1. [Using the Gro Web Application](#11-using-the-gro-web-application-preferred)
     2. [Using the gro_client Command Line Interface](#12-using-the-gro_client-command-line-interface)
     3. [Using the get_access_token() Function](#13-using-the-get_access_token-function)
 2. [Expiring/Regenerating Tokens](#2-expiringregenerating-tokens)
@@ -14,7 +14,7 @@ Note that your account needs to be activated for API access before you will be a
 
 Once you have API access enabled for your account, you may retrieve your token in any of the following ways:
 
-1. [Using the Gro Web Application (preferred)](#11-using-the-gro-web-application)
+1. [Using the Gro Web Application (preferred)](#11-using-the-gro-web-application-preferred)
 2. [Using the Gro Command Line Interface](#12-using-the-gro_client-command-line-interface)
 3. [Using the get_access_token() Function](#13-using-the-get_access_token-function)
 
@@ -71,6 +71,6 @@ There are two ways you can invalidate your current authorization token and creat
 
 If you have your authentication token saved, performing either of these two actions will cause any applications using the old token to cease being able to contact the Gro API. You will need to follow the instructions in [Section 1](#1-retrieving-a-token) to retrieve your new token and update any such applications accordingly.
 
-To regenerate your authentication token, open the API tab in your Account menu as in [Section 1.1](#11-using-the-gro-web-application), but instead of copying the authentication token, press the "Regenerate Token" button (see below). A prompt will appear to warn that any applications using the old token will need to be updated and to confirm your intent.
+To regenerate your authentication token, open the API tab in your Account menu as in [Section 1.1](#11-using-the-gro-web-application-preferred), but instead of copying the authentication token, press the "Regenerate Token" button (see below). A prompt will appear to warn that any applications using the old token will need to be updated and to confirm your intent.
 
 ![Regenerate token](regenerate-token.png)
