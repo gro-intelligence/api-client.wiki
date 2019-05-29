@@ -34,7 +34,7 @@ Once you have API access enabled for your account, you may retrieve your token i
 
 ## 1.2. Using the gro_client Command Line Interface
 
-**Limitation:** The Gro Command Line Interface cannot retrieve tokens for users using OAuth authentication. If this applies to you, please use the Gro web application instead.
+**Limitation:** The Gro Command Line Interface cannot retrieve tokens for users using OAuth authentication. If this applies to you, please [use the Gro web application](#11-using-the-gro-web-application-preferred) instead.
 
 When you install the Gro API Client via pip, the `gro_client` command line interface is automatically added to your PATH. This is a convenience tool for doing basic operations on the command line without needing to write a full Python script. One of its uses is it can retrieve your authentication token and print that token out to the console. To do so, execute the command below on your command line, substituting email@example.com for the email address associated with your Gro web application account:
 
@@ -48,7 +48,7 @@ If the password is accepted, your access token is printed to the console.
 
 ## 1.3. Using the `get_access_token()` Function
 
-**Limitation:** The `get_access_token()` function cannot retrieve tokens for users using OAuth authentication. If this applies to you, please use the Gro web application instead.
+**Limitation:** The `get_access_token()` function cannot retrieve tokens for users using OAuth authentication. If this applies to you, please [use the Gro web application](#11-using-the-gro-web-application-preferred) instead.
 
 If you would like to programmatically retrieve your active token, you may use the `get_access_token()` function in the API Client library. See below:
 
