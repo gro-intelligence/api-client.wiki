@@ -71,7 +71,22 @@ start_date and end_date behave as ranges. Specifying end_date is interpreted as 
 
 Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data Point Field Definitions](https://github.com/gro-intelligence/api-client/wiki/Data-Point-Field-Definitions) page for more information.
 
-## Account
+## Setup and Account
+
+### Q: How do I verify connectivity with Gro API? 
+
+To check your basic connectivity, e.g. whether your corporate firewall allows access to Gro API servers,  you can using a Gro API client function  that doesn't require authentication, such as `lookup()`. For example:
+
+```
+from  api.client import lib
+lib.lookup('', 'api.gro-intelligence.com', 'items', 1)
+```
+
+The lookup function returns the same information as the [Gro dictionary for the entity of type item with id = 1](https://app.gro-intelligence.com/dictionary/items/1).
+
+### Q: How do I get authenticated access to Gro API? 
+
+You must get an [authentication token](https://github.com/gro-intelligence/api-client/wiki/Authentication-Tokens) from your Gro account. 
 
 ### Q: I tried using my Gro username and login but am getting a 401 Unauthorized error
 
