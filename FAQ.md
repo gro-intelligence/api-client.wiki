@@ -77,6 +77,10 @@ Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data 
 
 This is determined by the spatial extent of the satellites. For more information see [TRMM/GPM spatial extent](https://github.com/gro-intelligence/api-client/wiki/TRMM-GPM-spatial-extent).
 
+### Q: Why are there some gaps in the soil moisture data?
+
+Radio Frequency Interferences (RFI) can limit the quality of remotely sensed data in some regions.  For more information see  [Radio Frequency Interference Effects On SMOS](https://github.com/gro-intelligence/api-client/wiki/Radio-Frequency-Interference-Effects-On-SMOS).
+
 ## Setup and Account
 
 ### Q: How do I verify connectivity with Gro API? 
