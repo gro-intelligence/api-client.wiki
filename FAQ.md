@@ -71,6 +71,12 @@ start_date and end_date behave as ranges. Specifying end_date is interpreted as 
 
 Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data Point Field Definitions](https://github.com/gro-intelligence/api-client/wiki/Data-Point-Field-Definitions) page for more information.
 
+## Data
+
+### Q: Why is there no satellite rainfall data in northern latitudes sometimes?
+
+This is determined by the spatial extent of the satellites. For more information see [TRMM/GPM spatial extent](https://github.com/gro-intelligence/api-client/wiki/TRMM-GPM-spatial-extent).
+
 ## Setup and Account
 
 ### Q: How do I verify connectivity with Gro API? 
