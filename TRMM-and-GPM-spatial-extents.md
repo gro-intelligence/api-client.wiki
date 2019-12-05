@@ -1,3 +1,8 @@
 Spatial extent for geospatial sources is the geographic region that is covered by that source. For the rainfall sources in Gro, it is important to know that the spatial extent is limited by their sources due to coverage limitations of the satellite platforms.
 
 For [TRMM (3B42RT)](https://app.gro-intelligence.com/dictionary/sources/35), the spatial extent of the data is 50° north to 50° south (red bounding box below) due to the satellite’s coverage and the mission’s focus on tropical regions. While for [GPM (3IMERGDL)](https://app.gro-intelligence.com/dictionary/sources/126), the spatial extent of the data is 90° north to 90° south, however the “complete” version of the data only extends from 60° north to 60° south (blue bounding box below). This is because the “complete” version masks out observed passive microwave estimates over snowy/icy surfaces, so outside the latitude in the blue bounding box, where IR estimates are not available, precipitation estimates over non-snowy/icy surfaces are recorded as missing (1). This means that while Gro uses the 90° north to 90° south dataset, periodically data outside the 60° north to 60° south bounding box will not be reported.
+
+![TRMM and GPM spatial extents](https://lh4.googleusercontent.com/ow0WCks0Rp90lg_g04yhHsNQCPP6NswxfqhJ831afIfTxixl2PmHVfNu0CNA82L558XqwL-UyK-P5r_6EOw-p-EWTI0VOajJTMxP0y-EXaACYW6aOQBQVic6p_V2h6MndKb97Luw)
+
+
+(1) Huffman, G. J., Bolvin, D. T., & Nelkin, E. J. (2015). Integrated Multi-satellite Retrievals for GPM (IMERG) technical documentation. NASA/GSFC Code, 612(47), 2019.				
