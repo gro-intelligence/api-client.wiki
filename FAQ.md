@@ -75,7 +75,7 @@ Please see the `"input_unit_id"` and `"input_unit_scale"` sections on the [Data 
 
 ### Q: Why is there no satellite rainfall data in northern latitudes sometimes?
 
-This is determined by the spatial extent of the satellites. For more information see [TRMM/GPM spatial extent](https://github.com/gro-intelligence/api-client/wiki/TRMM-GPM-spatial-extent). Note that this limitation is only for satellite data. Rainfall data from ground-based weather stations is also available in Gro, see [NOAA/NCDC GHCN](https://app.gro-intelligence.com/dictionary/sources/22).
+This is determined by the spatial extent of the satellites. For more information see [TRMM/GPM spatial extent](https://github.com/gro-intelligence/api-client/wiki/TRMM-and-GPM-spatial-extents). Note that this limitation is only for satellite data. Rainfall data from ground-based weather stations is also available in Gro, see [NOAA/NCDC GHCN](https://app.gro-intelligence.com/dictionary/sources/22).
 
 ### Q: Why are there some gaps in the soil moisture data?
 
